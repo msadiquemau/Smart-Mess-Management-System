@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student-wise Monthly Bill Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .report-filter {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: end;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .report-filter div {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .report-filter select {
+            padding: 12px;
+            min-width: 150px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .report-filter button {
+            padding: 12px 22px;
+            cursor: pointer;
+        }
+
+        .report-table {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
+
+        .report-table h2 {
+            color: #1d3557;
+            margin-bottom: 20px;
+        }
+
+        .report-table table {
+            width: 100%;
+            min-width: 1100px;
+        }
+
+        .paid {
+            color: green;
+            font-weight: bold;
+        }
+
+        .partial {
+            color: #e09b00;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: red;
+            font-weight: bold;
+        }
+
+        .total-bill {
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .print-btn,
+        .download-btn {
+            display: inline-block;
+            text-decoration: none;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .print-btn {
+            background: #1d3557;
+        }
+
+        .download-btn {
+            background: #198754;
+            margin-left: 10px;
+        }
+
+        .print-heading {
+            display: none;
+        }
+
+        @media print {
+
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
+
+            body {
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            .sidebar,
+            .report-filter,
+            .print-btn,
+            .download-btn,
+            .back-btn {
+                display: none !important;
+            }
+
+            .container {
+                display: block !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .main-content {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .print-heading {
+                display: block !important;
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .report-table {
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+
+            .report-table table {
+                width: 100% !important;
+                min-width: 0 !important;
+                border-collapse: collapse !important;
+                font-size: 9px !important;
+            }
+
+            .report-table th,
+            .report-table td {
+                border: 1px solid #333 !important;
+                padding: 6px 4px !important;
+                color: black !important;
+            }
+
+            .report-table h2 {
+                display: none;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Smart Mess</h2>
+
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/students">Students</a></li>
+            <li><a href="/meals">Meals</a></li>
+            <li><a href="/payments">Payments</a></li>
+            <li><a href="/expenses">Expenses</a></li>
+            <li><a href="/meals-report">Monthly Meals Report</a></li>
+            <li><a href="/student-meals-report">Student-wise Report</a></li>
+            <li class="active">
+                <a href="/student-bill-report">Student-wise Bill Report</a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Student-wise Monthly Bill Report</h1>
+
+        <p>View monthly bills and payment status of every student.</p>
+
+        <form action="/student-bill-report"
+              method="GET"
+              class="report-filter">
+
+            <div>
+                <label>Select Month</label>
+
+                <select name="month">
+                    {% for m in range(1, 13) %}
+                        <option value="{{ m }}"
+                            {% if m == selected_month %}selected{% endif %}>
+                            {{ m }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Select Year</label>
+
+                <select name="year">
+                    {% for y in range(2024, 2031) %}
+                        <option value="{{ y }}"
+                            {% if y == selected_year %}selected{% endif %}>
+                            {{ y }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Generate Report</button>
+        </form>
+
+        <button type="button"
+                class="print-btn"
+                onclick="window.print()">
+            Print Report
+        </button>
+
+        <a class="download-btn"
+           href="{{ url_for('download_student_bill_pdf',
+                            month=selected_month,
+                            year=selected_year) }}">
+            Download PDF
+        </a>
+        <a class="download-btn"
+           href="{{ url_for('download_student_bill_excel',
+                    month=selected_month,
+                    year=selected_year) }}">
+            Download Excel
+</a>
+
+        <div class="print-heading">
+            <h1>Smart Mess Management System</h1>
+            <h2>Student-wise Monthly Bill Report</h2>
+            <p>Month: {{ selected_month }} | Year: {{ selected_year }}</p>
+        </div>
+
+        <div class="report-table">
+
+            <h2>Monthly Student Bill Details</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Breakfast Charges</th>
+                        <th>Lunch Charges</th>
+                        <th>Dinner Charges</th>
+                        <th>Total Bill</th>
+                        <th>Amount Paid</th>
+                        <th>Pending Amount</th>
+                        <th>Payment Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in bills %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll }}</td>
+                        <td>₹{{ student.breakfast_charge }}</td>
+                        <td>₹{{ student.lunch_charge }}</td>
+                        <td>₹{{ student.dinner_charge }}</td>
+
+                        <td class="total-bill">
+                            ₹{{ student.total_bill }}
+                        </td>
+
+                        <td>₹{{ student.total_paid }}</td>
+
+                        <td>
+                            ₹{{ [student.remaining_balance, 0]|max }}
+                        </td>
+
+                        <td>
+                            {% if student.status == "Paid" %}
+                                <span class="paid">Paid</span>
+                            {% elif student.status == "Partial" %}
+                                <span class="partial">Partial</span>
+                            {% else %}
+                                <span class="pending">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="9">No students found.</td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+
+    </div>
+</div>
+
+</body>
+</html>

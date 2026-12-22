@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Smart Mess</h2>
+
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li class="active"><a href="/students">Students</a></li>
+            <li><a href="/meals">Meals</a></li>
+            <li><a href="/payments">Payments</a></li>
+            <li><a href="/expenses">Expenses</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="page-header">
+            <h1>Student Management</h1>
+            <p>Add and manage mess students</p>
+        </div>
+
+        <div class="form-box">
+
+            <h2>+ Add New Student</h2>
+
+            <form method="POST">
+
+                <div class="student-form-grid">
+
+                    <div class="form-group">
+                        <label>Student Name</label>
+                        <input type="text" name="name"
+                               placeholder="Enter student name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrollment Number</label>
+                        <input type="text" name="enrollment_number"
+                               placeholder="Enter enrollment number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mess Number</label>
+                        <input type="text" name="mess_number"
+                               placeholder="Enter mess number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Room Number</label>
+                        <input type="text" name="room"
+                               placeholder="Enter room number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monthly Fee</label>
+                        <input type="number" name="fee"
+                               placeholder="Enter monthly fee"
+                               min="0" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">+ Add Student</button>
+
+            </form>
+
+        </div>
+
+        <div class="student-list">
+
+            <div class="list-header">
+                <h2>Student List</h2>
+
+                <input type="text"
+                       id="searchStudent"
+                       placeholder="Search student..."
+                       onkeyup="searchStudents()">
+            </div>
+
+            <div class="table-container">
+
+                <table id="studentTable">
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Enrollment Number</th>
+                        <th>Mess Number</th>
+                        <th>Room Number</th>
+                        <th>Monthly Fee</th>
+                        <th>Action</th>
+                    </tr>
+
+                    {% for student in students %}
+
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.enrollment_number or '-' }}</td>
+                        <td>{{ student.mess_number or '-' }}</td>
+                        <td>{{ student.room }}</td>
+                        <td>₹{{ student.fee }}</td>
+
+                        <td>
+                            <div class="action-buttons">
+
+                                <a class="edit-btn"
+                                   href="{{ url_for('edit_student', student_id=student.id) }}">
+                                    Edit
+                                </a>
+
+                                <a class="delete-btn"
+                                   href="{{ url_for('delete_student', student_id=student.id) }}"
+                                   onclick="return confirm('Are you sure you want to delete this student?');">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+<script>
+function searchStudents() {
+
+    let input = document.getElementById("searchStudent");
+    let filter = input.value.toLowerCase();
+
+    let table = document.getElementById("studentTable");
+    let rows = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+
+        let rowText = rows[i].innerText.toLowerCase();
+
+        rows[i].style.display =
+            rowText.includes(filter) ? "" : "none";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Receipt</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Mess Management</h2>
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/meals">Meals</a>
+        <a href="/monthly-bill">Monthly Bills</a>
+        <a href="/payments">Payments</a>
+        <a href="/payment-history">Payment History</a>
+    </div>
+
+    <div class="main-content">
+
+        <div class="receipt">
+            <h1>MESS PAYMENT RECEIPT</h1>
+            <hr>
+
+            <h2>Receipt No: {{ payment.id }}</h2>
+
+            <p><strong>Student Name:</strong> {{ payment.name }}</p>
+            <p><strong>Roll Number:</strong> {{ payment.roll }}</p>
+            <p><strong>Room:</strong> {{ payment.room or '-' }}</p>
+
+            <hr>
+
+            <p><strong>Bill Month:</strong> {{ payment.bill_month }}</p>
+            <p><strong>Payment Date:</strong> {{ payment.payment_date }}</p>
+            <p><strong>Payment Method:</strong> {{ payment.payment_method }}</p>
+
+            <h2>Amount Paid: ₹{{ payment.amount }}</h2>
+
+            <p><strong>Note:</strong> {{ payment.note or '-' }}</p>
+
+            <hr>
+
+            <h3>Thank you!</h3>
+            <p>Payment recorded successfully.</p>
+
+            <button onclick="window.print()">Print Receipt</button>
+
+            <a href="/payment-history">Back to Payment History</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

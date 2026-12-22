@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profit & Loss Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #1d3557;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        form {
+            margin-bottom: 25px;
+        }
+
+        select, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #eaf0f8;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .card h3 {
+            color: #1d3557;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Monthly Profit & Loss Report</h1>
+
+    <form method="GET">
+        <select name="month">
+            {% for m in range(1, 13) %}
+            <option value="{{ m }}"
+                {% if m == selected_month %}selected{% endif %}>
+                {{ m }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="year">
+            {% for y in range(2024, 2031) %}
+            <option value="{{ y }}"
+                {% if y == selected_year %}selected{% endif %}>
+                {{ y }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Generate Report</button>
+    </form>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Collection</h3>
+            <h2>₹{{ "%.2f"|format(total_collection) }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Profit / Loss</h3>
+            <h2>₹{{ "%.2f"|format(profit_loss) }}</h2>
+            <b>{{ "Profit" if profit_loss >= 0 else "Loss" }}</b>
+        </div>
+
+    </div>
+
+    <br>
+    <a href="{{ url_for('download_profit_loss_pdf',
+                    month=selected_month,
+                    year=selected_year) }}"
+   style="display:inline-block;
+          background:#1d3557;
+          color:white;
+          padding:12px 18px;
+          text-decoration:none;
+          border-radius:6px;">
+    Download PDF
+</a>
+
+<br><br>
+    <a href="/">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

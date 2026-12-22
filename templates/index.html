@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Mess Management</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🍽️</div>
+            <h2>Smart Mess</h2>
+            <p>Management System</p>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <ul>
+            <li class="active">
+                <a href="/"><span>🏠</span> Dashboard</a>
+            </li>
+            <li>
+                <a href="/students"><span>👥</span> Students</a>
+            </li>
+            <li>
+                <a href="/meals"><span>🍴</span> Meals</a>
+            </li>
+            <li>
+                <a href="/payments"><span>💳</span> Payments</a>
+            </li>
+            <li>
+                <a href="/expenses"><span>🧾</span> Expenses</a>
+            </li>
+        </ul>
+
+        <p class="menu-label report-label">REPORTS</p>
+
+        <ul>
+            <li>
+                <a href="/meals-report"><span>📊</span> Monthly Meals Report</a>
+            </li>
+            <li>
+                <a href="/profit-loss-report"><span>💰</span> Profit & Loss Report</a>
+            </li>
+            <li>
+                <a href="/student-meals-report"><span>👤</span> Student-wise Report</a>
+            </li>
+            <li>
+                <a href="/student-bill-report"><span>📋</span> Student-wise Bill Report</a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <p>© 2026 Smart Mess</p>
+            <small>All Rights Reserved</small>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your mess operations easily.</p>
+            </div>
+
+            <div class="topbar-date">
+                📅 <span id="currentDate"></span>
+            </div>
+        </header>
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div class="welcome-icon">🍽️</div>
+            <div>
+                <h2>Welcome to Smart Mess Management System</h2>
+                <p>Manage your mess efficiently and keep track of all records.</p>
+            </div>
+            <div class="welcome-message">
+                Good Food • Happy Students
+            </div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="dashboard-cards">
+
+            <div class="stat-card blue-card">
+                <div class="stat-icon">👥</div>
+                <div>
+                    <p>Total Students</p>
+                    <h2>{{ total_students }}</h2>
+                    <small>Registered Students</small>
+                </div>
+            </div>
+
+            <div class="stat-card green-card">
+                <div class="stat-icon">🍴</div>
+                <div>
+                    <p>Today's Meals</p>
+                    <h2>{{ today_meals }}</h2>
+                    <small>Meals Recorded Today</small>
+                </div>
+            </div>
+
+            <div class="stat-card purple-card">
+                <div class="stat-icon">💳</div>
+                <div>
+                    <p>Total Payments</p>
+                    <h2>₹{{ "%.2f"|format(total_payments) }}</h2>
+                    <small>Total Collection</small>
+                </div>
+            </div>
+
+            <div class="stat-card orange-card">
+                <div class="stat-icon">🧾</div>
+                <div>
+                    <p>Total Expenses</p>
+                    <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+                    <small>Total Spending</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Chart and Quick Info -->
+        <section class="dashboard-bottom">
+
+            <div class="chart-section modern-chart">
+                <div class="panel-heading">
+                    <h2>📊 Monthly Collection Overview</h2>
+                </div>
+
+                <div class="chart-wrapper">
+                    <canvas id="collectionChart"></canvas>
+                </div>
+            </div>
+
+            <div class="quick-info">
+
+                <div class="panel-heading">
+                    <h2>⚡ Quick Info</h2>
+                </div>
+
+                <div class="quick-item">
+                    <span class="quick-icon">💰</span>
+                    <div>
+                        <p>Total Collection</p>
+                        <h3>₹{{ "%.2f"|format(total_payments) }}</h3>
+                    </div>
+                </div>
+
+                <div class="quick-item">
+                    <span class="quick-icon">🧾</span>
+                    <div>
+                        <p>Total Expenses</p>
+                        <h3>₹{{ "%.2f"|format(total_expenses) }}</h3>
+                    </div>
+                </div>
+
+                <div class="quick-item">
+                    <span class="quick-icon">📈</span>
+                    <div>
+                        <p>Net Balance</p>
+                        <h3>₹{{ "%.2f"|format(total_payments - total_expenses) }}</h3>
+                    </div>
+                </div>
+
+                <a href="/profit-loss-report" class="report-link">
+                    View Profit & Loss Report →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Quick Navigation -->
+        <section class="quick-links">
+            <h2>Quick Access</h2>
+
+            <div class="quick-link-grid">
+                <a href="/students">👥 Manage Students</a>
+                <a href="/meals">🍴 Manage Meals</a>
+                <a href="/payments">💳 Manage Payments</a>
+                <a href="/expenses">🧾 Manage Expenses</a>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    const dateElement = document.getElementById("currentDate");
+
+    dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+
+    const monthlyCollections = {{ monthly_collections | tojson }};
+
+    const ctx = document.getElementById("collectionChart");
+
+    new Chart(ctx, {
+        type: "bar",
+
+        data: {
+            labels: [
+                "Jan", "Feb", "Mar", "Apr",
+                "May", "Jun", "Jul", "Aug",
+                "Sep", "Oct", "Nov", "Dec"
+            ],
+
+            datasets: [{
+                label: "Monthly Collection (₹)",
+                data: monthlyCollections,
+                backgroundColor: "#2878f0",
+                borderRadius: 7,
+                maxBarThickness: 45
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: "top"
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student-wise Meals Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .report-filter {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: end;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .report-filter div {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .report-filter select {
+            padding: 12px;
+            min-width: 150px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .report-filter button {
+            margin-top: 0;
+            padding: 12px 22px;
+            cursor: pointer;
+        }
+
+        .report-table {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
+
+        .report-table h2 {
+            color: #1d3557;
+            margin-bottom: 15px;
+        }
+
+        .report-table table {
+            min-width: 750px;
+            width: 100%;
+        }
+
+        .total-count {
+            font-weight: bold;
+            color: #1d3557;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <h2>Smart Mess</h2>
+
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/students">Students</a></li>
+            <li><a href="/meals">Meals</a></li>
+            <li><a href="/payments">Payments</a></li>
+            <li><a href="/expenses">Expenses</a></li>
+            <li><a href="/meals-report">Monthly Meals Report</a></li>
+            <li class="active">
+                <a href="/student-meals-report">Student-wise Report</a>
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <h1>Student-wise Meals Report</h1>
+
+        <p>View monthly meal details of every student.</p>
+
+        <!-- Month Year Filter -->
+        <form action="/student-meals-report"
+              method="GET"
+              class="report-filter">
+
+            <div>
+                <label>Select Month</label>
+
+                <select name="month">
+                    {% for m in range(1, 13) %}
+                        <option value="{{ m }}"
+                            {% if m == selected_month %}selected{% endif %}>
+                            {{ m }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Select Year</label>
+
+                <select name="year">
+                    {% for y in range(2024, 2031) %}
+                        <option value="{{ y }}"
+                            {% if y == selected_year %}selected{% endif %}>
+                            {{ y }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit">Generate Report</button>
+
+        </form>
+
+        <!-- Student Report Table -->
+        <div class="report-table">
+
+            <h2>Monthly Student Meal Details</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Breakfast</th>
+                        <th>Lunch</th>
+                        <th>Dinner</th>
+                        <th>Total Meals</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for student in students %}
+
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.roll }}</td>
+                        <td>{{ student.breakfast }}</td>
+                        <td>{{ student.lunch }}</td>
+                        <td>{{ student.dinner }}</td>
+                        <td class="total-count">
+                            {{ student.total_meals }}
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6">No students found.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a href="/" class="back-btn">← Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

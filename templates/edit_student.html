@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student - Smart Mess</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>Smart Mess</h2>
+
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li class="active"><a href="/students">Students</a></li>
+            <li><a href="/meals">Meals</a></li>
+            <li><a href="/payments">Payments</a></li>
+            <li><a href="/expenses">Expenses</a></li>
+        </ul>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="page-header">
+            <h1>Edit Student Details</h1>
+            <p>Update the student's information below.</p>
+        </div>
+
+        <div class="form-box">
+
+            <h2>✎ Update Student Information</h2>
+
+            <form method="POST">
+
+                <div class="student-form-grid">
+
+                    <div class="form-group">
+                        <label>Student Name</label>
+                        <input type="text"
+                               name="name"
+                               value="{{ student.name }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enrollment Number</label>
+                        <input type="text"
+                               name="enrollment_number"
+                               value="{{ student.enrollment_number or '' }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mess Number</label>
+                        <input type="text"
+                               name="mess_number"
+                               value="{{ student.mess_number or '' }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Room Number</label>
+                        <input type="text"
+                               name="room"
+                               value="{{ student.room }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monthly Fee</label>
+                        <input type="number"
+                               name="fee"
+                               value="{{ student.fee }}"
+                               min="0"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit">
+                    Update Student
+                </button>
+
+                <a href="/students" class="back-btn">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meals Attendance</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Mess Manager</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/meals">Meals</a>
+        <a href="/monthly-bill">Monthly Bills</a>
+        <a href="/payments">Payments</a>
+        <a href="/expenses">Expenses</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <h1>Meals Attendance</h1>
+
+        <div class="form-box">
+
+            <form method="POST">
+
+                <label>Select Date:</label>
+
+                <input type="date"
+                       name="meal_date"
+                       value="{{ selected_date }}"
+                       required>
+
+                <h3>Daily Meal Attendance</h3>
+
+                <p>
+                    Breakfast: ₹30 |
+                    Lunch: ₹40 |
+                    Dinner: ₹50
+                </p>
+
+                <div class="student-list">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Breakfast</th>
+                                <th>Lunch</th>
+                                <th>Dinner</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for student in students %}
+
+                            <tr>
+
+                                <td>{{ student.name }}</td>
+
+                                <td>{{ student.roll }}</td>
+
+                                <td>
+                                    <input type="checkbox"
+                                           name="breakfast_{{ student.id }}"
+                                           value="1"
+                                           {% if student.breakfast %}checked{% endif %}>
+                                </td>
+
+                                <td>
+                                    <input type="checkbox"
+                                           name="lunch_{{ student.id }}"
+                                           value="1"
+                                           {% if student.lunch %}checked{% endif %}>
+                                </td>
+
+                                <td>
+                                    <input type="checkbox"
+                                           name="dinner_{{ student.id }}"
+                                           value="1"
+                                           {% if student.dinner %}checked{% endif %}>
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="5">
+                                    No students found. Please add students first.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <button type="submit">
+                    Save Attendance
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

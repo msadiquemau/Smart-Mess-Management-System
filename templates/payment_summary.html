@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Summary</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Mess Management</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/meals">Meals</a>
+        <a href="/monthly-bill">Monthly Bills</a>
+        <a href="/payments">Payments</a>
+        <a href="/payment-history">Payment History</a>
+        <a href="/payment-summary">Payment Summary</a>
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <h1>Payment Summary Dashboard</h1>
+        <p>Monthly Financial Overview</p>
+
+
+        <!-- Month and Year Filter -->
+        <form method="GET" action="/payment-summary">
+
+            <label>Month</label>
+
+            <select name="month">
+                {% for m in range(1, 13) %}
+                <option value="{{ m }}"
+                    {% if m == selected_month %}selected{% endif %}>
+                    {{ m }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Year</label>
+
+            <input type="number"
+                   name="year"
+                   value="{{ selected_year }}">
+
+            <button type="submit">View Summary</button>
+
+        </form>
+
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+
+            <div class="card">
+                <h3>Total Mess Bill</h3>
+                <h2>₹{{ total_bill }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Collected</h3>
+                <h2>₹{{ total_collected }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending Amount</h3>
+                <h2>₹{{ pending_amount }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Collection Percentage</h3>
+                <h2>{{ collection_percentage }}%</h2>
+            </div>
+
+        </div>
+
+
+        <!-- Monthly Collection Progress -->
+        <div class="progress-section">
+
+            <h2>Monthly Collection Progress</h2>
+
+            <div class="progress-info">
+                <span>Collection Progress</span>
+                <strong>{{ collection_percentage }}%</strong>
+            </div>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill"
+                     style="width: {{ progress_width }}%;">
+                </div>
+
+            </div>
+
+            <p>
+                ₹{{ total_collected }} collected
+                out of ₹{{ total_bill }}
+            </p>
+
+        </div>
+
+
+    </div>
+    <!-- Main Content End -->
+
+</div>
+<!-- Container End -->
+
+</body>
+</html>

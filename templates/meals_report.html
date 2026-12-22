@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monthly Meals Report</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .report-container {
+            padding: 10px;
+        }
+
+        .report-header {
+            margin-bottom: 25px;
+        }
+
+        .report-filter {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: end;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .report-filter div {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .report-filter select {
+            padding: 12px;
+            min-width: 150px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .report-filter button {
+            margin-top: 0;
+            padding: 12px 22px;
+        }
+
+        .report-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .report-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .report-card p {
+            color: #457b9d;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .report-card h2 {
+            color: #1d3557;
+            font-size: 30px;
+        }
+
+        .report-card.total {
+            background: #1d3557;
+        }
+
+        .report-card.total p,
+        .report-card.total h2 {
+            color: white;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1d3557;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .report-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+
+            <h2>Smart Mess</h2>
+
+            <ul>
+                <li><a href="/">Dashboard</a></li>
+                <li><a href="/students">Students</a></li>
+                <li><a href="/meals">Meals</a></li>
+                <li><a href="/payments">Payments</a></li>
+                <li><a href="/expenses">Expenses</a></li>
+                <li class="active">
+                    <a href="/meals-report">Monthly Meals Report</a>
+                </li>
+            </ul>
+
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <div class="report-container">
+
+                <div class="report-header">
+                    <h1>Monthly Meals Report</h1>
+                    <p>View your monthly breakfast, lunch and dinner records.</p>
+                </div>
+
+                <!-- Month Year Filter -->
+                <form action="/meals-report"
+                      method="GET"
+                      class="report-filter">
+
+                    <div>
+                        <label>Select Month</label>
+
+                        <select name="month">
+                            {% for m in range(1, 13) %}
+                                <option value="{{ m }}"
+                                    {% if m == selected_month %}selected{% endif %}>
+                                    {{ m }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Select Year</label>
+
+                        <select name="year">
+                            {% for y in range(2024, 2031) %}
+                                <option value="{{ y }}"
+                                    {% if y == selected_year %}selected{% endif %}>
+                                    {{ y }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit">Generate Report</button>
+
+                </form>
+
+                <!-- Report Cards -->
+                <div class="report-cards">
+
+                    <div class="report-card">
+                        <p>Total Breakfast</p>
+                        <h2>{{ breakfast }}</h2>
+                    </div>
+
+                    <div class="report-card">
+                        <p>Total Lunch</p>
+                        <h2>{{ lunch }}</h2>
+                    </div>
+
+                    <div class="report-card">
+                        <p>Total Dinner</p>
+                        <h2>{{ dinner }}</h2>
+                    </div>
+
+                    <div class="report-card total">
+                        <p>Total Meals</p>
+                        <h2>{{ total_meals }}</h2>
+                    </div>
+
+                </div>
+
+                <a href="/" class="back-link">← Back to Dashboard</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

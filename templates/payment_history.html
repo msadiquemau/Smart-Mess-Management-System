@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment History</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Mess Management</h2>
+        <a href="/">Dashboard</a>
+        <a href="/students">Students</a>
+        <a href="/meals">Meals</a>
+        <a href="/monthly-bill">Monthly Bills</a>
+        <a href="/payments">Payments</a>
+        <a href="/payment-history">Payment History</a>
+        <a href="/payment-summary">Payment Summary</a>
+    </div>
+
+    <div class="main-content">
+
+        <h1>Payment History</h1>
+        <p>All recorded student payments</p>
+        
+<form method="GET" action="/payment-history">
+
+    <label>Month</label>
+    <select name="month">
+        {% for m in range(1, 13) %}
+        <option value="{{ m }}"
+        {% if m == selected_month %}selected{% endif %}>
+            {{ m }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <label>Year</label>
+    <input type="number" name="year"
+           value="{{ selected_year }}">
+
+    <label>Student</label>
+    <select name="student_id">
+        <option value="">All Students</option>
+
+        {% for student in students %}
+        <option value="{{ student.id }}"
+        {% if selected_student|string == student.id|string %}selected{% endif %}>
+            {{ student.name }} ({{ student.roll }})
+        </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Filter Payments</button>
+
+</form>
+
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Roll No.</th>
+                    <th>Bill Month</th>
+                    <th>Amount</th>
+                    <th>Payment Date</th>
+                    <th>Method</th>
+                    <th>Note</th>
+                    <th>Receipt</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.name }}</td>
+                    <td>{{ payment.roll }}</td>
+                    <td>{{ payment.bill_month }}</td>
+                    <td>₹{{ payment.amount }}</td>
+                    <td>{{ payment.payment_date }}</td>
+                    <td>{{ payment.payment_method }}</td>
+                    <td>{{ payment.note or '-' }}</td>
+                    <td>
+    <a href="{{ url_for('payment_receipt', payment_id=payment.id) }}">
+        View Receipt
+    </a>
+</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No payment records found.</td>
+                    <td colspan="8">No payment records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+</body>
+</html>
