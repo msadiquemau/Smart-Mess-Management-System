@@ -99,3 +99,33 @@ GitHub: [msadiquemau](https://github.com/msadiquemau)
 ---
 
 *This project was developed as a learning and portfolio project to practice Python, Flask, MySQL, and web application development.*
+---
+
+## 📸 Project Screenshots
+
+### Dashboard
+![Dashboard](static/screenshots/dashboard.png)
+
+### Student Management
+![Students](static/screenshots/students.png)
+
+### Meal Management
+![Meals](static/screenshots/MEALS.png)
+
+### Payment Management
+![Payments](static/screenshots/payments.png)
+
+### Expense Management
+![Expenses](static/screenshots/expenses.png)
+
+### Monthly Meals Report
+![Monthly Meals Report](static/screenshots/monthly%20meals%20report.png)
+
+### Student-wise Report
+![Student-wise Report](static/screenshots/studentwise_report.png)
+
+### Student Bill Report
+![Student Bill Report](static/screenshots/studentwise_billreport.png)
+
+### Profit & Loss Report
+![Profit & Loss](static/screenshots/profit_loss.png)
