@@ -79,34 +79,34 @@ def get_monthly_bills(cursor, month, year):
     )
 
     bills = cursor.fetchall()
-
     for student in bills:
-        student["breakfast_charge"] = (
-            student["breakfast_count"] * 30
-        )
 
-        student["lunch_charge"] = (
-            student["lunch_count"] * 40
-        )
+        # Meal counts
+        student["breakfast_count"] = int(student["breakfast_count"] or 0)
+        student["lunch_count"] = int(student["lunch_count"] or 0)
+        student["dinner_count"] = int(student["dinner_count"] or 0)
 
-        student["dinner_charge"] = (
-            student["dinner_count"] * 50
-        )
+        # Meal charges
+        student["breakfast_charge"] = student["breakfast_count"] * 30
+        student["lunch_charge"] = student["lunch_count"] * 40
+        student["dinner_charge"] = student["dinner_count"] * 50
 
-        student["total_bill"] = (
+        # Total bill
+        student["total_bill"] = float(
             student["breakfast_charge"]
             + student["lunch_charge"]
             + student["dinner_charge"]
         )
 
-        student["total_paid"] = float(
-            student["total_paid"] or 0
-        )
+        # Total paid
+        student["total_paid"] = float(student["total_paid"] or 0)
 
+        # Remaining balance
         student["remaining_balance"] = (
             student["total_bill"] - student["total_paid"]
         )
 
+        # Payment status
         if student["remaining_balance"] <= 0:
             student["status"] = "Paid"
         elif student["total_paid"] > 0:
@@ -115,6 +115,10 @@ def get_monthly_bills(cursor, month, year):
             student["status"] = "Pending"
 
     return bills
+
+
+
+
 
 
 # --------------------------------------------------

@@ -155,13 +155,18 @@
                     <h2>⚡ Quick Info</h2>
                 </div>
 
-                <div class="quick-item">
-                    <span class="quick-icon">💰</span>
-                    <div>
-                        <p>Total Collection</p>
-                        <h3>₹{{ "%.2f"|format(total_payments) }}</h3>
-                    </div>
-                </div>
+                {% set net_balance = total_payments - total_expenses %}
+
+<div class="quick-item">
+    <span class="quick-icon">📊</span>
+    <div>
+        <p>Net Profit / Loss</p>
+
+        <h3 class="{% if net_balance >= 0 %}positive-balance{% else %}negative-balance{% endif %}">
+            ₹{{ "%.2f"|format(net_balance) }}
+        </h3>
+    </div>
+</div>
 
                 <div class="quick-item">
                     <span class="quick-icon">🧾</span>

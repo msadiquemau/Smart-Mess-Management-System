@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -46,6 +46,14 @@
                         <input type="text"
                                name="name"
                                value="{{ student.name }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Roll Number</label>
+                        <input type="text"
+                               name="roll"
+                               value="{{ student.roll or '' }}"
                                required>
                     </div>
 
@@ -102,3 +110,4 @@
 
 </body>
 </html>
+```

@@ -926,6 +926,161 @@ tr:hover {
     }
 }
 
+/* =================================
+   DASHBOARD FINAL POLISH
+================================= */
+
+/* Net Profit / Loss */
+.positive-balance {
+    color: #16a36a !important;
+}
+
+.negative-balance {
+    color: #e04444 !important;
+}
+
+/* Bigger and cleaner chart */
+.dashboard-layout .chart-wrapper {
+    height: 370px;
+    padding: 24px;
+}
+
+/* Quick Access improvement */
+.dashboard-layout .quick-link-grid a {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e0eaff;
+    transition: all 0.25s ease;
+}
+
+.dashboard-layout .quick-link-grid a:hover {
+    background: #dceaff;
+    border-color: #8bbaff;
+    transform: translateY(-3px);
+}
+
+/* Better panel appearance */
+.dashboard-layout .modern-chart,
+.dashboard-layout .quick-info,
+.dashboard-layout .quick-links {
+    border: 1px solid #e8edf5;
+}
+
+/* Responsive chart */
+@media (max-width: 500px) {
+    .dashboard-layout .chart-wrapper {
+        height: 280px;
+        padding: 12px;
+    }
+}
+
+/* =================================
+   PREMIUM DASHBOARD DESIGN
+================================= */
+
+/* Welcome Banner */
+.dashboard-layout .welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #d9eaff, #e9e3ff, #d7f0ff);
+    border: 1px solid #d5e5fa;
+    padding: 28px 30px;
+    border-radius: 17px;
+    box-shadow: 0 7px 20px rgba(35, 75, 130, 0.08);
+}
+
+.dashboard-layout .welcome-banner h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.dashboard-layout .welcome-banner p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dashboard-layout .welcome-icon {
+    background: rgba(255, 255, 255, 0.65);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* Summary Cards */
+.dashboard-layout .stat-card {
+    min-height: 145px;
+    padding: 24px 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 7px 18px rgba(25, 55, 95, 0.12);
+}
+
+.dashboard-layout .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(25, 55, 95, 0.17);
+}
+
+.dashboard-layout .stat-card h2 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.dashboard-layout .stat-card p {
+    font-size: 14px;
+    letter-spacing: 0.2px;
+}
+
+.dashboard-layout .stat-icon {
+    min-width: 55px;
+    text-align: center;
+}
+
+/* =================================
+   SIDEBAR FINAL DESIGN
+================================= */
+
+.dashboard-layout .sidebar {
+    box-shadow: 4px 0 18px rgba(10, 30, 60, 0.12);
+}
+
+.dashboard-layout .brand {
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 15px;
+}
+
+.dashboard-layout .brand-icon {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    padding: 12px 18px;
+    border-radius: 15px;
+}
+
+.dashboard-layout .sidebar li a {
+    padding: 14px 13px;
+    font-weight: 500;
+}
+
+.dashboard-layout .sidebar li.active {
+    background: linear-gradient(90deg, #1479ed, #3198ff);
+    box-shadow: 0 4px 12px rgba(20,121,237,0.25);
+}
+
+.dashboard-layout .sidebar li:not(.active):hover {
+    background: rgba(255,255,255,0.10);
+}
+
+.dashboard-layout .sidebar li:not(.active):hover a {
+    padding-left: 17px;
+}
+
+.dashboard-layout .sidebar-footer {
+    opacity: 0.85;
+}
+
+
+
 
 
 
